@@ -38,7 +38,7 @@ def load_task_pred(task_idx, fallback_df):
         matched_files.extend(glob.glob(pat))
         
     if not matched_files:
-        print(f"⚠️ [Task {task_idx}] ไม่พบไฟล์ผลลัพธ์ใน submissions/ -> จะใช้ค่า Default ชั่วคราว")
+        print(f"[Task {task_idx}] ไม่พบไฟล์ผลลัพธ์ใน submissions/ -> จะใช้ค่า Default ชั่วคราว")
         if task_idx in [1, 5]:
             return pd.Series(0, index=fallback_df.index, name=col_name)
         elif task_idx == 2:
@@ -49,7 +49,7 @@ def load_task_pred(task_idx, fallback_df):
             return pd.Series(0, index=fallback_df.index, name=col_name)
             
     filepath = matched_files[0]
-    print(f"✅ [Task {task_idx}] โหลดผลลัพธ์จาก: {filepath}")
+    print(f"[Task {task_idx}] โหลดผลลัพธ์จาก: {filepath}")
     df = pd.read_csv(filepath)
     
     # ดึงคอลัมน์ prediction
@@ -72,7 +72,7 @@ def main():
     if os.path.exists(sample_sub_path):
         sample_sub = pd.read_csv(sample_sub_path)
     else:
-        print("ℹ️ ไม่พบ data/sample_submission.csv ในระบบ กำลังสร้าง ID เทมเพลต ANS00001 - ANS25889 ชั่วคราว...")
+        print("ไม่พบ data/sample_submission.csv ในระบบ กำลังสร้าง ID เทมเพลต ANS00001 - ANS25889 ชั่วคราว...")
         ids = [f"ANS{str(i).zfill(5)}" for i in range(1, EXPECTED_ROWS + 1)]
         sample_sub = pd.DataFrame({"id": ids})
         
@@ -84,26 +84,26 @@ def main():
         out_df[f"task{i}"] = load_task_pred(i, sample_sub).values
         
     # --- Data Validation Check ---
-    print("\n🔍 กำลังตรวจสอบความถูกต้องของไฟล์ Submission...")
-    assert len(out_df) == EXPECTED_ROWS, f"❌ จำนวนแถวต้องมี {EXPECTED_ROWS} แต่ได้ {len(out_df)}"
-    assert list(out_df.columns) == ["id", "task1", "task2", "task3", "task4", "task5"], "❌ คอลัมน์ไม่ถูกต้อง"
+    print("\nกำลังตรวจสอบความถูกต้องของไฟล์ Submission...")
+    assert len(out_df) == EXPECTED_ROWS, f"จำนวนแถวต้องมี {EXPECTED_ROWS} แต่ได้ {len(out_df)}"
+    assert list(out_df.columns) == ["id", "task1", "task2", "task3", "task4", "task5"], "คอลัมน์ไม่ถูกต้อง"
     
     # ตรวจสอบ NaN
     nan_counts = out_df.isna().sum()
     if nan_counts.any():
-        print(f"❌ พบค่า NaN ในข้อมูล:\n{nan_counts}")
+        print(f"พบค่า NaN ในข้อมูล:\n{nan_counts}")
         sys.exit(1)
         
     # Task 1 & 5: Binary Check
-    assert set(out_df["task1"].unique()).issubset({0, 1}), "❌ Task 1 ต้องมีเฉพาะค่า 0 หรือ 1"
-    assert set(out_df["task5"].unique()).issubset({0, 1}), "❌ Task 5 ต้องมีเฉพาะค่า 0 หรือ 1"
+    assert set(out_df["task1"].unique()).issubset({0, 1}), "Task 1 ต้องมีเฉพาะค่า 0 หรือ 1"
+    assert set(out_df["task5"].unique()).issubset({0, 1}), "Task 5 ต้องมีเฉพาะค่า 0 หรือ 1"
     
     # Task 2: 4-Class Check
-    assert set(out_df["task2"].unique()).issubset({0, 1, 2, 3}), "❌ Task 2 ต้องมีเฉพาะค่า 0, 1, 2, 3"
+    assert set(out_df["task2"].unique()).issubset({0, 1, 2, 3}), "Task 2 ต้องมีเฉพาะค่า 0, 1, 2, 3"
     
     # Task 3: Regression Non-negative Check
     if (out_df["task3"] < 0).any():
-        print("⚠️ พบค่ายอดเงินติดลบใน Task 3 -> กำลังคลิปค่าต่ำสุดให้เป็น 0")
+        print("พบค่ายอดเงินติดลบใน Task 3 -> กำลังคลิปค่าต่ำสุดให้เป็น 0")
         out_df["task3"] = out_df["task3"].clip(lower=0)
         
     # Task 4: Numeric Label Check (0=7-11 Knights, 1=FiveN, 2=Free Fried, 3=PUBE, 4=Roblock)
@@ -111,7 +111,7 @@ def main():
         mapped_t4 = out_df["task4"].astype(str).str.strip().str.lower().map(TASK4_STRING_TO_ID)
         if mapped_t4.isna().any():
             bad_vals = set(out_df.loc[mapped_t4.isna(), "task4"].unique())
-            print(f"❌ Task 4 มีค่าที่ไม่สามารถแปลงเป็นตัวเลข 0-4 ได้: {bad_vals}")
+            print(f"Task 4 มีค่าที่ไม่สามารถแปลงเป็นตัวเลข 0-4 ได้: {bad_vals}")
             sys.exit(1)
         out_df["task4"] = mapped_t4.astype(int)
     else:
@@ -120,7 +120,7 @@ def main():
     t4_labels = set(out_df["task4"].unique())
     invalid_labels = t4_labels - TASK4_VALID_CLASSES
     if invalid_labels:
-        print(f"❌ Task 4 มีเลขคลาสที่ไม่ถูกต้อง: {invalid_labels} (ต้องเป็น 0, 1, 2, 3, 4 เท่านั้น)")
+        print(f"Task 4 มีเลขคลาสที่ไม่ถูกต้อง: {invalid_labels} (ต้องเป็น 0, 1, 2, 3, 4 เท่านั้น)")
         sys.exit(1)
         
     # บันทึกไฟล์
@@ -131,9 +131,9 @@ def main():
     out_df.to_csv(out_latest, index=False)
     out_df.to_csv(out_history, index=False)
     
-    print("\n🎉 รวมไฟล์สำเร็จเรียบร้อย!")
-    print(f"📁 บันทึกไฟล์ที่: {out_latest} และ {out_history}")
-    print(f"📊 ขนาดข้อมูล: {out_df.shape[0]} แถว x {out_df.shape[1]} คอลัมน์")
+    print("\nรวมไฟล์สำเร็จเรียบร้อย!")
+    print(f"บันทึกไฟล์ที่: {out_latest} และ {out_history}")
+    print(f"ขนาดข้อมูล: {out_df.shape[0]} แถว x {out_df.shape[1]} คอลัมน์")
     print("\nตัวอย่างข้อมูล 5 แถวแรก:")
     print(out_df.head())
 

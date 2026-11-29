@@ -256,7 +256,7 @@ def optimize_class_multipliers(probs: np.ndarray, y_true: np.ndarray):
 def main():
     t0 = time.time()
     print("=" * 78)
-    print("🚀 Task 2 Upgraded Pipeline: Multi-Paradigm Leak-Free Ensemble + Stacking")
+    print("Task 2 Upgraded Pipeline: Multi-Paradigm Leak-Free Ensemble + Stacking")
     print("=" * 78)
 
     train_df = pd.read_csv(os.path.join(DATA_DIR, "train.csv"))
@@ -464,11 +464,11 @@ def main():
     assert len(sub_df) == 25889, f"Expected 25889 rows, got {len(sub_df)}"
     sub_df.to_csv(sub_path, index=False)
 
-    print(f"✅ Saved Task 2 predictions to: {sub_path} ({len(sub_df):,} rows)")
+    print(f"Saved Task 2 predictions to: {sub_path} ({len(sub_df):,} rows)")
     print("Predicted Test Class Distribution:")
     for k, v in sub_df["task2"].value_counts().sort_index().items():
         print(f"  Class {int(k)} ({CLASS_NAMES[int(k)]}): {v:,} ({v / len(sub_df) * 100:.2f}%)")
-    print(f"⏱️ Total Elapsed Time: {time.time() - t0:.1f}s")
+    print(f"Total Elapsed Time: {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

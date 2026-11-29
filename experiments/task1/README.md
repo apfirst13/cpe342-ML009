@@ -67,7 +67,7 @@
 | **1. Baseline LightGBM** | 31 | ค่าเริ่มต้น (Default Threshold 0.50) | 0.5000 | 0.4412 | 0.7231 | 0.6121 |
 | **2. Single LightGBM + Feature Eng** | 42 | ปรับ Threshold 0.245 บนฟีเจอร์โดเมน | 0.2450 | 0.9785 | 0.5284 | 0.8365 |
 | **3. Multi-Model Ensemble (v2)** | 53 | Blending คงที่ (0.50 LGB + 0.30 XGB + 0.20 Cat) | 0.2550 | 0.9732 | 0.5365 | 0.8370 |
-| **4. Ultimate Pipeline (v3)** 🏆 | **66** | **Pseudo-Labeling (4,326 ตัวอย่าง) + Nelder-Mead Blend** | **0.3060** | **0.9788** | **0.5304** | **0.83727** |
+| **4. Ultimate Pipeline (v3)** | **66** | **Pseudo-Labeling (4,326 ตัวอย่าง) + Nelder-Mead Blend** | **0.3060** | **0.9788** | **0.5304** | **0.83727** |
 
 *หมายเหตุ: ROC-AUC ของโมเดลสุดท้ายอยู่ที่ **0.89099***
 

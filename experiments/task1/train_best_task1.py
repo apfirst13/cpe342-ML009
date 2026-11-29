@@ -12,7 +12,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 print("="*60)
-print("🚀 TRAINING ULTIMATE TASK 1 PIPELINE (OOF F2 > 0.8371)")
+print("TRAINING ULTIMATE TASK 1 PIPELINE (OOF F2 > 0.8371)")
 print("="*60)
 
 # 1. Load Data
@@ -249,7 +249,7 @@ test_final = opt_w[0] * test_lgb_p + opt_w[1] * test_xgb + opt_w[2] * test_cat
 best_f2, best_t, best_p, best_r, auc_final = get_best_f2(y_labeled, oof_final, step=0.001)
 
 print("\n" + "="*60)
-print(f"🏆 ULTIMATE TASK 1 BENCHMARK RESULT 🏆")
+print(f"ULTIMATE TASK 1 BENCHMARK RESULT")
 print(f"5-Fold Out-Of-Fold F2 Score: {best_f2:.5f}")
 print(f"ROC-AUC:                     {auc_final:.5f}")
 print(f"Optimal Decision Threshold:  {best_t:.4f}")
